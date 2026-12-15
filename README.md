@@ -20,6 +20,7 @@ Windows 시작 앱과 국내 금융 보안 모듈을 자동으로 찾아 **제�
 | `tests/BootDiet.Tests` | xUnit 테스트 | 어디서나 |
 | `rules/rules.json` | 판정 규칙 DB (위에 있는 규칙이 우선) | |
 | `samples/` | 테스트용 구성 요소 목록 (스크린샷, 데스크톱·노트북 실측). 실측 파일은 개인·기관 식별 정보를 가렸습니다 | |
+| `measurements/home-pc/` | 집 PC 정리 전·후 비교표, 게임 중 자원 측정(스크립트·CSV), 시험 증거 화면 | |
 
 ### 실측 샘플을 올릴 때
 
@@ -134,6 +135,12 @@ dotnet publish src/BootDiet.Cli -c Release -r win-x64 --self-contained -p:Publis
 ## 라이선스
 
 [MIT](LICENSE). 있는 그대로 제공되며, 사용 결과에 대한 책임은 사용자에게 있습니다. 글꼴 Pretendard는 SIL Open Font License를 따릅니다(`src/BootDiet.App/Assets/Fonts/OFL.txt`).
+
+## 보안
+
+부트다이어트는 관리자 권한으로 동작하므로 이 프로그램 자체의 보안을 따로 관리합니다.
+취약점은 공개 이슈 말고 **Security → Report a vulnerability**로 제보해 주세요. 범위와 처리 절차는 [SECURITY.md](SECURITY.md)에 있습니다.
+모든 PR에서 빌드·테스트, CodeQL, 의존성 취약점 검사, 비밀 정보 검사가 자동으로 돕니다.
 
 ## 다음 단계
 
