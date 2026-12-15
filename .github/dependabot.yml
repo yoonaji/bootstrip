@@ -5,7 +5,21 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      # Avalonia 패키지들은 버전이 같아야 빌드돼서 한 PR로 묶음
+      avalonia:
+        patterns:
+          - "Avalonia*"
+    ignore:
+      # Avalonia 메이저 버전(11 → 12)은 GUI 코드 수정이 필요해서 직접 올림
+      - dependency-name: "Avalonia*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # codeql-action의 init·analyze는 같은 버전이어야 해서 한 PR로 묶음
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
